@@ -168,11 +168,18 @@
   color: var(--text-secondary);
 }
 
+.status-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.2rem;
+}
+
 .status-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-top: 0.2rem;
   padding: 0.28rem 0.75rem;
   border-radius: 999px;
   font-size: 0.78rem;
@@ -213,8 +220,10 @@
   min-height: 112px;
   width: 100%;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
+  gap: 1rem;
   padding: 0.9rem;
   border-radius: 14px;
   background: var(--surface-muted);

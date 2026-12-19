@@ -35,15 +35,23 @@ const FLAG_META = {
   },
 };
 
-function parseFlagMeta(text) {
-  if (!text || typeof text !== 'string') return null;
-  const match = text.toLowerCase().match(/\b(double|red|yellow|purple|green)\b/);
-  return match ? FLAG_META[match[1]] || null : null;
+function parseFlags(text) {
+  if (!text || typeof text !== 'string') return [];
+  const normalized = text.toLowerCase();
+  const flags = [];
+  const primaryMatch = normalized.match(/\b(double|red|yellow|green)\b/);
+  if (primaryMatch && FLAG_META[primaryMatch[1]]) {
+    flags.push(FLAG_META[primaryMatch[1]]);
+  }
+  if (/\bpurple\b/.test(normalized)) {
+    flags.push(FLAG_META.purple);
+  }
+  return flags;
 }
 
 function FlagStatusCard({ title, region, statusUrl, refreshKey = 0 }) {
   const [statusText, setStatusText] = useState('');
-  const [flagMeta, setFlagMeta] = useState(null);
+  const [flags, setFlags] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -59,12 +67,12 @@ function FlagStatusCard({ title, region, statusUrl, refreshKey = 0 }) {
         }
         const text = (await response.text()).trim();
         setStatusText(text);
-        setFlagMeta(parseFlagMeta(text));
+        setFlags(parseFlags(text));
       } catch (err) {
         if (err.name === 'AbortError') return;
         console.error(`Failed to load flag status for ${title}:`, err);
         setError('Unable to load the latest flag status right now.');
-        setFlagMeta(null);
+        setFlags([]);
         setStatusText('');
       } finally {
         if (!signal.aborted) {
@@ -81,17 +89,25 @@ function FlagStatusCard({ title, region, statusUrl, refreshKey = 0 }) {
     return () => controller.abort();
   }, [loadStatus, refreshKey]);
 
-  const cardTone = error ? 'error' : flagMeta?.tone || 'default';
+  const primaryFlag = flags[0] || null;
+  const cardTone = error ? 'error' : primaryFlag?.tone || 'default';
 
   return (
     <article className={`flag-card flag-card--${cardTone}`} aria-live="polite">
       <div className="flag-card__header">
         <h2 className="flag-card__title">{title}</h2>
         {region && <span className="flag-card__region">{region}</span>}
-        {!isLoading && flagMeta && (
-          <span className={`status-badge status-badge--${flagMeta.tone}`}>
-            {flagMeta.label}
-          </span>
+        {!isLoading && flags.length > 0 && (
+          <div className="status-badges">
+            {flags.map((flag) => (
+              <span
+                key={flag.tone}
+                className={`status-badge status-badge--${flag.tone}`}
+              >
+                {flag.label}
+              </span>
+            ))}
+          </div>
         )}
         {!isLoading && error && (
           <span className="status-badge">Unavailable</span>
@@ -104,12 +120,15 @@ function FlagStatusCard({ title, region, statusUrl, refreshKey = 0 }) {
             <span className="spinner" aria-hidden="true" />
             <span>Fetching latest status…</span>
           </div>
-        ) : flagMeta ? (
-          <img
-            className="flag-card__image"
-            src={flagMeta.image}
-            alt={flagMeta.alt}
-          />
+        ) : flags.length > 0 ? (
+          flags.map((flag) => (
+            <img
+              key={flag.tone}
+              className="flag-card__image"
+              src={flag.image}
+              alt={flag.alt}
+            />
+          ))
         ) : (
           <img
             className="flag-card__image"
