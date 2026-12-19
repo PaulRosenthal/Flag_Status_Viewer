@@ -1,6 +1,6 @@
 {
   "name": "emerald-coast-beach-flags",
-  "homepage": "https://seaflchange.org/flag-status-viewer",
+  "homepage": "https://paulrosenthal.github.io/Flag_Status_Viewer/",
   "version": "1.0.0",
   "private": true,
   "dependencies": {
