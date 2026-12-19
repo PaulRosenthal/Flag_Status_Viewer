@@ -2,7 +2,7 @@ import React from 'react';
 import FlagStatusCard from './FlagStatusCard';
 
 const PCB_STATUS_URL =
-  'https://raw.githubusercontent.com/PaulRosenthal/Panama-City-Beach-Flags-Alexa-Skill/main/current-flag-status.txt';
+  'https://raw.githubusercontent.com/PaulRosenthal/NW-Florida-Beach-Flags/main/flag-status/panama-city-beach.txt';
 
 function CurrentPanamaCityBeachFlagStatus({ refreshKey }) {
   return (

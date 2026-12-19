@@ -2,7 +2,7 @@ import React from 'react';
 import FlagStatusCard from './FlagStatusCard';
 
 const SOUTH_WALTON_STATUS_URL =
-  'https://raw.githubusercontent.com/PaulRosenthal/South-Walton-Beach-Flags-Alexa-Skill/main/current-flag-status.txt';
+  'https://raw.githubusercontent.com/PaulRosenthal/NW-Florida-Beach-Flags/main/flag-status/south-walton.txt';
 
 function CurrentSouthWaltonFlagStatus({ refreshKey }) {
   return (

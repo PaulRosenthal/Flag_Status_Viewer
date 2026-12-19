@@ -16,8 +16,8 @@ A responsive React web app that displays the latest beach warning flag condition
 
 Flag status text is fetched directly from:
 
-- **Panama City Beach:** `https://raw.githubusercontent.com/PaulRosenthal/Panama-City-Beach-Flags-Alexa-Skill/main/current-flag-status.txt`
-- **South Walton County (30A):** `https://raw.githubusercontent.com/PaulRosenthal/South-Walton-Beach-Flags-Alexa-Skill/main/current-flag-status.txt`
+- **Panama City Beach:** `https://raw.githubusercontent.com/PaulRosenthal/NW-Florida-Beach-Flags/main/flag-status/panama-city-beach.txt`
+- **South Walton County (30A):** `https://raw.githubusercontent.com/PaulRosenthal/NW-Florida-Beach-Flags/main/flag-status/south-walton.txt`
 
 ## Local Development
 
