@@ -85,17 +85,6 @@ function App() {
             />
           </a>
         </aside>
-
-        <footer className="app-footer">
-          <a
-            className="app-link"
-            href="https://seaflchange.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Sea Florida Change
-          </a>
-        </footer>
       </div>
     </div>
   );
