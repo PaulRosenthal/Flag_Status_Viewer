@@ -106,17 +106,36 @@
 
 .flag-card {
   position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 1.65rem 1.5rem 1.5rem;
-  background: var(--surface);
+  padding: 1.85rem 1.5rem 1.5rem;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--card-accent, var(--accent)) 10%, var(--surface)) 0%,
+    var(--surface) 55%,
+    color-mix(in srgb, var(--card-accent-secondary, var(--card-accent, var(--accent))) 12%, var(--surface)) 100%
+  );
   border: 1px solid var(--border);
-  border-top: 5px solid var(--card-accent, var(--accent));
   border-radius: 18px;
   box-shadow: var(--shadow-md);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.flag-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--card-accent, var(--accent)) 0%,
+    var(--card-accent-secondary, var(--card-accent, var(--accent))) 100%
+  );
 }
 
 .flag-card:hover {
@@ -226,7 +245,11 @@
   gap: 1rem;
   padding: 0.9rem;
   border-radius: 14px;
-  background: var(--surface-muted);
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--card-accent, var(--accent)) 14%, var(--surface-muted)) 0%,
+    color-mix(in srgb, var(--card-accent-secondary, var(--card-accent, var(--accent))) 14%, var(--surface-muted)) 100%
+  );
 }
 
 .flag-card__image {
@@ -236,6 +259,15 @@
   height: auto;
   object-fit: contain;
   border-radius: 6px;
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: dark) {
+  .flag-card__image {
+    mix-blend-mode: normal;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 4px;
+  }
 }
 
 .flag-card__status-text {

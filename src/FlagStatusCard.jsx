@@ -7,30 +7,35 @@ const FLAG_META = {
     image: `${BASE_URL}img/flag_status_images/double_red_flags.png`,
     label: 'Double Red — Closed',
     tone: 'double',
+    color: '#991b1b',
     alt: 'Double red beach warning flags',
   },
   red: {
     image: `${BASE_URL}img/flag_status_images/red_flag.png`,
     label: 'Red — High Hazard',
     tone: 'red',
+    color: '#dc2626',
     alt: 'Red beach warning flag',
   },
   yellow: {
     image: `${BASE_URL}img/flag_status_images/yellow_flag.png`,
     label: 'Yellow — Medium Hazard',
     tone: 'yellow',
+    color: '#eab308',
     alt: 'Yellow beach warning flag',
   },
   green: {
     image: `${BASE_URL}img/flag_status_images/green_flag.png`,
     label: 'Green — Low Hazard',
     tone: 'green',
+    color: '#16a34a',
     alt: 'Green beach warning flag',
   },
   purple: {
     image: `${BASE_URL}img/flag_status_images/purple_flag.png`,
     label: 'Purple — Marine Life',
     tone: 'purple',
+    color: '#9333ea',
     alt: 'Purple beach warning flag',
   },
 };
@@ -90,10 +95,22 @@ function FlagStatusCard({ title, region, statusUrl, refreshKey = 0 }) {
   }, [loadStatus, refreshKey]);
 
   const primaryFlag = flags[0] || null;
+  const secondaryFlag = flags[1] || primaryFlag;
   const cardTone = error ? 'error' : primaryFlag?.tone || 'default';
+  const cardStyle =
+    !isLoading && !error && primaryFlag
+      ? {
+          '--card-accent': primaryFlag.color,
+          '--card-accent-secondary': secondaryFlag.color,
+        }
+      : undefined;
 
   return (
-    <article className={`flag-card flag-card--${cardTone}`} aria-live="polite">
+    <article
+      className={`flag-card flag-card--${cardTone}`}
+      style={cardStyle}
+      aria-live="polite"
+    >
       <div className="flag-card__header">
         <h2 className="flag-card__title">{title}</h2>
         {region && <span className="flag-card__region">{region}</span>}
