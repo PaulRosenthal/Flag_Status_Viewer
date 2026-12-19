@@ -1,32 +1,34 @@
 import React, { useState, useEffect, useCallback } from 'react';
 
+const BASE_URL = import.meta.env.BASE_URL;
+
 const FLAG_META = {
   double: {
-    image: 'https://seaflchange.org/img/flag_status_images/double_red_flags.png',
+    image: `${BASE_URL}img/flag_status_images/double_red_flags.png`,
     label: 'Double Red — Closed',
     tone: 'double',
     alt: 'Double red beach warning flags',
   },
   red: {
-    image: 'https://seaflchange.org/img/flag_status_images/red_flag.png',
+    image: `${BASE_URL}img/flag_status_images/red_flag.png`,
     label: 'Red — High Hazard',
     tone: 'red',
     alt: 'Red beach warning flag',
   },
   yellow: {
-    image: 'https://seaflchange.org/img/flag_status_images/yellow_flag.png',
+    image: `${BASE_URL}img/flag_status_images/yellow_flag.png`,
     label: 'Yellow — Medium Hazard',
     tone: 'yellow',
     alt: 'Yellow beach warning flag',
   },
   green: {
-    image: 'https://seaflchange.org/img/flag_status_images/green_flag.png',
+    image: `${BASE_URL}img/flag_status_images/green_flag.png`,
     label: 'Green — Low Hazard',
     tone: 'green',
     alt: 'Green beach warning flag',
   },
   purple: {
-    image: 'https://seaflchange.org/img/flag_status_images/purple_flag.png',
+    image: `${BASE_URL}img/flag_status_images/purple_flag.png`,
     label: 'Purple — Marine Life',
     tone: 'purple',
     alt: 'Purple beach warning flag',
@@ -111,7 +113,7 @@ function FlagStatusCard({ title, region, statusUrl, refreshKey = 0 }) {
         ) : (
           <img
             className="flag-card__image"
-            src="https://seaflchange.org/img/loading.gif"
+            src={`${BASE_URL}img/loading.gif`}
             alt="Beach flag status placeholder"
             style={{ opacity: error ? 0.35 : 0.7 }}
           />
