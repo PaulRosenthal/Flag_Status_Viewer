@@ -1,70 +1,48 @@
-# Getting Started with Create React App
+# Emerald Coast Beach Flags Status Viewer
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive React web app that displays the latest beach warning flag conditions for **Panama City Beach** (Bay County, Florida) and **South Walton County** (30A, Walton County, Florida).
 
-## Available Scripts
+**Live site:** [https://paulrosenthal.github.io/Flag_Status_Viewer/](https://paulrosenthal.github.io/Flag_Status_Viewer/)
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- Live beach warning flag status cards for Panama City Beach and South Walton County (30A)
+- One-click **Refresh Status** control to re-fetch the latest conditions (`cache: 'no-store'`)
+- Built-in **Flag Color Guide** covering Green, Yellow, Red, Double Red, and Purple flags
+- Local flag status icons and placeholder artwork bundled under `public/img/`
+- Responsive layout built with **React 19**, **Vite**, and **Vitest**
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Data Sources
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Flag status text is fetched directly from:
 
-### `npm test`
+- **Panama City Beach:** `https://raw.githubusercontent.com/PaulRosenthal/Panama-City-Beach-Flags-Alexa-Skill/main/current-flag-status.txt`
+- **South Walton County (30A):** `https://raw.githubusercontent.com/PaulRosenthal/South-Walton-Beach-Flags-Alexa-Skill/main/current-flag-status.txt`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Local Development
 
-### `npm run build`
+Install dependencies:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Available Scripts
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- `npm start` — Starts the Vite development server (`vite`) with hot module replacement.
+- `npm test` — Runs the Vitest test suite once (`vitest run`).
+- `npm run test:watch` — Runs Vitest in interactive watch mode (`vitest`).
+- `npm run build` — Bundles the production app into the `dist/` directory (`vite build`) using `base: '/Flag_Status_Viewer/'` from `vite.config.mjs`.
 
-### `npm run eject`
+## Deployment
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Pushing to `main` (or manually triggering the workflow) runs `.github/workflows/deploy.yml`, which:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. Installs dependencies with `npm ci` (Node 22)
+2. Runs tests (`npm test`)
+3. Builds the production bundle (`npm run build`)
+4. Uploads `./dist` and deploys it to **GitHub Pages**
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Related App
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+For Destin beach flags and iOS Home Screen widgets in addition to Panama City Beach (PCB) and South Walton (30A), see **NW Florida Beach Flags** on the [App Store](https://apps.apple.com/us/app/emerald-coast-beach-flags/id6782753571).
