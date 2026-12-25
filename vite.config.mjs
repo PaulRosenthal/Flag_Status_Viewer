@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  base: '/Flag_Status_Viewer/',
+  base: '/Floridas-Emerald-Coast/',
   plugins: [react()],
   test: {
     environment: 'jsdom',
