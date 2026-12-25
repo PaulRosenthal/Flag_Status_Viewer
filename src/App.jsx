@@ -1,91 +1,82 @@
-import { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import HomePage from './pages/HomePage';
+import DestinationPage from './pages/DestinationPage';
+import WebcamsPage from './pages/WebcamsPage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+import PrivacyPage from './pages/PrivacyPage';
 import './App.css';
-import CurrentPanamaCityBeachFlagStatus from './panama_city_beach_flag_status';
-import CurrentSouthWaltonFlagStatus from './south_walton_flag_status';
 
-const FLAG_GUIDE = [
-  { key: 'green', label: 'Green', desc: 'Low hazard, calm conditions' },
-  { key: 'yellow', label: 'Yellow', desc: 'Medium hazard, moderate surf' },
-  { key: 'red', label: 'Red', desc: 'High hazard, strong currents' },
-  { key: 'double', label: 'Double Red', desc: 'Water closed to public' },
-  { key: 'purple', label: 'Purple', desc: 'Dangerous marine life' },
-];
+const PAGE_TITLES = {
+  '#/': "Florida's Emerald Coast — Live Beach Flags, Guides & Webcams",
+  '#/destin': "Destin Beach Flags & Guide — Florida's Emerald Coast",
+  '#/30a': "30A & South Walton Beach Flags & Guide — Florida's Emerald Coast",
+  '#/panama-city-beach': "Panama City Beach Flags & Guide — Florida's Emerald Coast",
+  '#/webcams': "Webcams & Resources — Florida's Emerald Coast",
+  '#/about': "About — Florida's Emerald Coast",
+  '#/contact': "Contact — Florida's Emerald Coast",
+  '#/privacy': "Privacy Policy — Florida's Emerald Coast",
+};
+
+function normalizeHash(hash) {
+  if (!hash || hash === '#' || hash === '#/') return '#/';
+  return PAGE_TITLES[hash] ? hash : '#/';
+}
+
+function useHashRoute() {
+  const [route, setRoute] = useState(() =>
+    typeof window !== 'undefined' ? normalizeHash(window.location.hash) : '#/'
+  );
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setRoute(normalizeHash(window.location.hash));
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[route] || PAGE_TITLES['#/'];
+  }, [route]);
+
+  return [route, setRoute];
+}
 
 function App() {
-  const [refreshKey, setRefreshKey] = useState(0);
+  const [route, setRoute] = useHashRoute();
+
+  const renderPage = () => {
+    switch (route) {
+      case '#/destin':
+        return <DestinationPage destinationId="destin" />;
+      case '#/30a':
+        return <DestinationPage destinationId="30a" />;
+      case '#/panama-city-beach':
+        return <DestinationPage destinationId="panama-city-beach" />;
+      case '#/webcams':
+        return <WebcamsPage />;
+      case '#/about':
+        return <AboutPage />;
+      case '#/contact':
+        return <ContactPage />;
+      case '#/privacy':
+        return <PrivacyPage />;
+      case '#/':
+      default:
+        return <HomePage />;
+    }
+  };
 
   return (
     <div className="app-shell">
-      <div className="app-container">
-        <header className="app-header">
-          <p className="eyebrow">Live Surf Safety</p>
-          <h1 className="app-title">Emerald Coast Beach Flags Status Viewer</h1>
-          <p className="app-subtitle">
-            Check the latest beach warning flag conditions for Panama City Beach
-            and South Walton County (30A).
-          </p>
-          <div className="header-actions">
-            <button
-              type="button"
-              className="refresh-button"
-              onClick={() => setRefreshKey((k) => k + 1)}
-            >
-              <span aria-hidden="true">↻</span> Refresh Status
-            </button>
-          </div>
-        </header>
-
-        <main>
-          <section className="cards-grid" aria-label="Current beach flag statuses">
-            <CurrentPanamaCityBeachFlagStatus refreshKey={refreshKey} />
-            <CurrentSouthWaltonFlagStatus refreshKey={refreshKey} />
-          </section>
-        </main>
-
-        <section className="legend-section" aria-label="Beach warning flag color guide">
-          <h2 className="legend-title">Flag Color Guide</h2>
-          <div className="legend-grid">
-            {FLAG_GUIDE.map((item) => (
-              <div className="legend-item" key={item.key}>
-                <span
-                  className={`legend-dot legend-dot--${item.key}`}
-                  aria-hidden="true"
-                />
-                <div>
-                  <div className="legend-label">{item.label}</div>
-                  <div className="legend-desc">{item.desc}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <aside className="promo-card" aria-label="Support this project">
-          <div className="promo-card__content">
-            <h2 className="promo-card__title">Support this project!</h2>
-            <p className="promo-card__text">
-              If you find this website helpful, please consider downloading my
-              iPhone app, <strong>NW Florida Beach Flags</strong>, available on
-              the App Store. In addition to Panama City Beach (PCB) and South
-              Walton (30A), the app also includes{' '}
-              <strong>Destin beach flags</strong> and allows you to add the flag
-              status for any of these locations to your Home Screen.
-            </p>
-          </div>
-          <a
-            className="app-store-link"
-            href="https://apps.apple.com/us/app/emerald-coast-beach-flags/id6782753571"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              className="app-store-badge"
-              src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
-              alt="Download on the App Store"
-            />
-          </a>
-        </aside>
-      </div>
+      <Navbar currentRoute={route} onNavigate={setRoute} />
+      {renderPage()}
+      <Footer />
     </div>
   );
 }
