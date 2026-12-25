@@ -14,9 +14,8 @@ function PrivacyPage() {
         <h2>Overview</h2>
         <p>
           Florida’s Emerald Coast is a static informational website hosted on
-          GitHub Pages. We do not require user accounts, collect names, or ask
-          you to submit personal information to view beach flag statuses or
-          guides.
+          GitHub Pages. We do not require user accounts to view beach flag
+          statuses, destination guides, or webcam links.
         </p>
 
         <h2>Hosting &amp; Server Logs</h2>
@@ -27,6 +26,29 @@ function PrivacyPage() {
           for details on how GitHub handles visitor data.
         </p>
 
+        <h2>Monitoring, Analytics &amp; Cookies</h2>
+        <p>
+          This site uses <strong>New Relic Browser Monitoring</strong> to
+          measure page load performance, track JavaScript errors, and maintain
+          site reliability. New Relic sets cookies to associate performance
+          metrics with a browser session.
+        </p>
+        <p>
+          <strong>Session Replay</strong> is enabled in New Relic to help
+          diagnose rendering and usability issues (sampling 10% of normal
+          sessions and 100% of sessions that encounter an error). Visible page
+          text and all form inputs are masked before capture so personal text
+          and submitted values are not recorded in replays.
+        </p>
+
+        <h2>Contact Form</h2>
+        <p>
+          If you submit a message through the embedded form on the{' '}
+          <a href="#/contact" className="text-link">Contact</a> page, your
+          submission is processed by <strong>Jotform</strong> under Jotform’s
+          privacy policy and delivered to the site maintainer so we can respond.
+        </p>
+
         <h2>Third-Party Content &amp; Links</h2>
         <p>
           Flag status text is fetched directly in your browser from public
@@ -35,13 +57,12 @@ function PrivacyPage() {
           under their own privacy policies and terms.
         </p>
 
-        <h2>Advertising &amp; Cookies</h2>
+        <h2>Advertising</h2>
         <p>
-          This site does not currently serve third-party behavioral ads or set
-          tracking cookies. If display advertising (such as Google AdSense) is
-          introduced in the future, this Privacy Policy will be updated before
-          those scripts are enabled to explain cookie usage and opt-out
-          choices.
+          This site does not currently serve third-party behavioral ads. If
+          display advertising (such as Google AdSense) is introduced in the
+          future, this Privacy Policy will be updated before those scripts are
+          enabled to explain advertising cookies and opt-out choices.
         </p>
 
         <h2>Changes to This Policy</h2>

@@ -834,6 +834,25 @@
   margin-bottom: 0;
 }
 
+.contact-form-wrap {
+  margin: 1.25rem 0 1.5rem;
+}
+
+.contact-form-frame {
+  width: 100%;
+  min-height: 540px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.contact-form-fallback {
+  margin: 0.65rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
 .text-link {
   color: var(--accent);
   font-weight: 600;
