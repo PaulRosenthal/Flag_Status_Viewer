@@ -2,7 +2,7 @@
 
 A responsive React web app that displays the latest beach warning flag conditions for **Panama City Beach** (Bay County, Florida) and **South Walton County** (30A, Walton County, Florida).
 
-**Live site:** [https://paulrosenthal.github.io/Flag_Status_Viewer/](https://paulrosenthal.github.io/Flag_Status_Viewer/)
+**Live site:** [https://paulrosenthal.github.io/Floridas-Emerald-Coast/](https://paulrosenthal.github.io/Floridas-Emerald-Coast/)
 
 ## Features
 
@@ -32,7 +32,7 @@ npm install
 - `npm start` — Starts the Vite development server (`vite`) with hot module replacement.
 - `npm test` — Runs the Vitest test suite once (`vitest run`).
 - `npm run test:watch` — Runs Vitest in interactive watch mode (`vitest`).
-- `npm run build` — Bundles the production app into the `dist/` directory (`vite build`) using `base: '/Flag_Status_Viewer/'` from `vite.config.mjs`.
+- `npm run build` — Bundles the production app into the `dist/` directory (`vite build`) using `base: '/Floridas-Emerald-Coast/'` from `vite.config.mjs`.
 
 ## Deployment
 
