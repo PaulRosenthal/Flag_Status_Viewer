@@ -917,3 +917,25 @@
   font-size: 0.82rem;
   color: var(--text-secondary);
 }
+
+.site-footer__maintainer {
+  width: 100%;
+  max-width: 1120px;
+  margin: 1.5rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.site-footer__maintainer a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-footer__maintainer a:hover {
+  text-decoration: underline;
+}

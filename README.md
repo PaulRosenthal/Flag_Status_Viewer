@@ -1,23 +1,24 @@
-# Emerald Coast Beach Flags Status Viewer
+# Florida’s Emerald Coast
 
-A responsive React web app that displays the latest beach warning flag conditions for **Panama City Beach** (Bay County, Florida) and **South Walton County** (30A, Walton County, Florida).
+A multi-page coastal guide and live beach flag status viewer for **Destin**, **30A (South Walton)**, and **Panama City Beach**, built with **React 19**, **Vite**, and **Vitest** and hosted on **GitHub Pages**.
 
-**Live site:** [https://paulrosenthal.github.io/Floridas-Emerald-Coast/](https://paulrosenthal.github.io/Floridas-Emerald-Coast/)
+**Repository:** [https://github.com/PaulRosenthal/Floridas-Emerald-Coast](https://github.com/PaulRosenthal/Floridas-Emerald-Coast)
 
-## Features
+## Pages & Features
 
-- Live beach warning flag status cards for Panama City Beach and South Walton County (30A)
-- One-click **Refresh Status** control to re-fetch the latest conditions (`cache: 'no-store'`)
-- Built-in **Flag Color Guide** covering Green, Yellow, Red, Double Red, and Purple flags
-- Local flag status icons and placeholder artwork bundled under `public/img/`
-- Responsive layout built with **React 19**, **Vite**, and **Vitest**
+- **Live Beach Flags (`#/`):** Real-time Gulf warning flag cards for **Destin** (Okaloosa County), **South Walton / 30A** (Walton County), and **Panama City Beach** (Bay County), with dual-flag support when purple marine-life flags are also flying, blended color gradients, and one-click refresh (`cache: 'no-store'`).
+- **Destination Guides (`#/destin`, `#/30a`, `#/panama-city-beach`):** Each area's live flag card alongside local highlights, official safety rules, SMS alert codes, and verified resource links.
+- **Webcams & Resources (`#/webcams`):** Directory of live beach cameras and official county beach safety pages grouped by region.
+- **About, Contact & Privacy (`#/about`, `#/contact`, `#/privacy`):** Site overview, feedback/issue reporting links, and an AdSense-ready privacy policy.
+- **Responsive Design:** Sticky mobile-friendly navbar, light and dark mode support, and local flag status icons bundled under `public/img/`.
 
 ## Data Sources
 
-Flag status text is fetched directly from:
+Flag status text is fetched directly from **NW Florida Beach Flags**:
 
-- **Panama City Beach:** `https://raw.githubusercontent.com/PaulRosenthal/NW-Florida-Beach-Flags/main/flag-status/panama-city-beach.txt`
-- **South Walton County (30A):** `https://raw.githubusercontent.com/PaulRosenthal/NW-Florida-Beach-Flags/main/flag-status/south-walton.txt`
+- **Destin:** `flag-status/destin.txt`
+- **South Walton County (30A):** `flag-status/south-walton.txt`
+- **Panama City Beach:** `flag-status/panama-city-beach.txt`
 
 ## Local Development
 
@@ -36,13 +37,14 @@ npm install
 
 ## Deployment
 
-Pushing to `main` (or manually triggering the workflow) runs `.github/workflows/deploy.yml`, which:
+Pushing to `main` (or manually triggering the workflow) runs `.github/workflows/deploy.yml`, which installs dependencies (`npm ci`, Node 22), runs `npm test`, builds `./dist`, and deploys to **GitHub Pages**.
 
-1. Installs dependencies with `npm ci` (Node 22)
-2. Runs tests (`npm test`)
-3. Builds the production bundle (`npm run build`)
-4. Uploads `./dist` and deploys it to **GitHub Pages**
+When pointing a custom domain (`floridasemeraldcoast.com`) at GitHub Pages, switch `base` in `vite.config.mjs` from `'/Floridas-Emerald-Coast/'` to `'/'`.
 
 ## Related App
 
-For Destin beach flags and iOS Home Screen widgets in addition to Panama City Beach (PCB) and South Walton (30A), see **NW Florida Beach Flags** on the [App Store](https://apps.apple.com/us/app/emerald-coast-beach-flags/id6782753571).
+For iOS Home Screen widgets alongside Destin, 30A (South Walton), and Panama City Beach flags, see **NW Florida Beach Flags** on the [App Store](https://apps.apple.com/us/app/emerald-coast-beach-flags/id6782753571).
+
+## Maintainer
+
+The source code for the Florida’s Emerald Coast website is available on [GitHub](https://github.com/PaulRosenthal/Floridas-Emerald-Coast) and is maintained by **Paul Rosenthal**.

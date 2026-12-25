@@ -1,4 +1,5 @@
 import React from 'react';
+import { REPO_URL } from '../data/siteData';
 
 function Footer() {
   return (
@@ -38,6 +39,15 @@ function Footer() {
           </ul>
         </div>
       </div>
+
+      <p className="site-footer__maintainer">
+        The source code for the Florida’s Emerald Coast website is available on{' '}
+        <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>{' '}
+        and is maintained by Paul Rosenthal. Please{' '}
+        <a href="#/contact">contact me here</a>.
+      </p>
 
       <div className="site-footer__bottom">
         <span>© {new Date().getFullYear()} Florida’s Emerald Coast</span>
